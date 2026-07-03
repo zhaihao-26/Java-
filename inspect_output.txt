@@ -1,0 +1,21 @@
+=== ONNX Model Info ===
+  Input  images: ['batch', 3, 'height', 'width']
+  Output output0: ['batch', 1, 8]
+
+=== ONNX Runtime Inference ===
+  Input  images: shape=['batch', 3, 'height', 'width'], type=tensor(float)
+  Output output0: shape=['batch', 1, 8], type=tensor(float)
+
+Image size: 1600x1200
+
+Output[0] shape=(1, 1, 8)
+  values: [148.11992    154.34438    171.25491    170.80006      0.55138975
+   0.         158.93234    161.14536   ]
+  Parsed as [x1,y1,x2,y2,conf,cls,kpt_x,kpt_y]:
+    box=(148.12,154.34)-(171.25,170.80)
+    conf=0.5514, cls=0
+    keypoint=(158.93,161.15)
+    keypoint in original image: (794.66,605.73)
+
+=== Ultralytics Comparison ===
+ultralytics error: [ONNXRuntimeError] : 6 : RUNTIME_EXCEPTION : Non-zero status code returned while running Reshape node. Name:'/Reshape_6' Status Message: D:\a\_work\1\s\onnxruntime\core\providers\cpu\tensor\reshape_helper.h:47 onnxruntime::ReshapeHelper::ReshapeHelper input_shape_size == size was false. The input tensor cannot be reshaped to the requested shape. Input shape:{0,8}, requested shape:{1,1,8}
